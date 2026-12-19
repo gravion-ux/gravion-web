@@ -5,18 +5,21 @@
       "name": "gravion_web",
       "front_man": "gravion_assistant",
       "hocon": "./gravion_web.network.json",
-      "description": "A small open agent network in your browser: plan a goal, remember notes, and forget them only with your approval.",
+      "description": "An open agent network in your browser: dated plans with progress, tagged searchable memory, a safety gate with risk classification and a checksum-chained audit log. Deletes only with your approval.",
       "tags": [
         "agentified-website",
         "personal-agent",
         "planning",
-        "memory"
+        "memory",
+        "safety"
       ],
       "sample_queries": [
-        "What can this site do?",
-        "Remember that my exam is on Friday",
-        "Forget all my notes",
-        "Book me a flight to Dubai"
+        "Plan: learn Python in 30 days",
+        "Remember #exam physics paper is on Friday",
+        "Search my notes for exam",
+        "What is due today?",
+        "Is deleting all notes safe?",
+        "Forget all my notes"
       ]
     }
   ],
@@ -74,7 +77,12 @@
     "agentTools": [
       "get_site_state",
       "make_plan",
+      "complete_step",
       "save_note",
+      "search_notes",
+      "daily_brief",
+      "classify_risk",
+      "export_data",
       "clear_notes"
     ]
   }

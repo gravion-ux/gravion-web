@@ -10,12 +10,14 @@
 # A replacement string must not contain another {placeholder}: the browser expands once.
 {
     "metadata": {
-        "description": "Plan a goal, remember notes in your browser, and forget them only with your approval.",
+        "description": "Dated plans with progress, tagged searchable notes, daily brief, safety risk gate with audit log — forget only with your approval.",
         "sample_queries": [
-            "What can this site do?",
-            "Remember that my exam is on Friday",
-            "Forget all my notes",
-            "Book me a flight to Dubai"
+            "Plan: learn Python in 30 days",
+            "Remember #exam physics paper is on Friday",
+            "Search my notes for exam",
+            "What is due today?",
+            "Is deleting all notes safe?",
+            "Forget all my notes"
         ]
     },
 
@@ -102,7 +104,7 @@ How to work:
             # The website actions this agent calls, each as website_ plus the action's name
             # from agent-manifest.json actions.agentTools (an agent gets no others). Then, for
             # partner sites only, each partner's exact network URL, as in link_labels.
-            "tools": ["website_get_site_state", "planner", "memory_keeper", "safety_gate"]
+            "tools": ["website_get_site_state", "website_daily_brief", "planner", "memory_keeper", "safety_gate"]
         },
         {
             "name": "planner",
@@ -117,7 +119,7 @@ How to work:
 - Call website_make_plan with the visitor's goal, then return its steps exactly, in order.
 - Return the facts and any missing details as short plain text. Do not ask the visitor questions yourself.
 """,
-            "tools": ["website_make_plan", "website_get_site_state"]
+            "tools": ["website_make_plan", "website_complete_step", "website_get_site_state"]
         },
         {
             "name": "memory_keeper",
@@ -133,7 +135,7 @@ How to work:
 - Never delete notes; that is safety_gate's job.
 - Return short plain text. Do not ask the visitor questions yourself.
 """,
-            "tools": ["website_save_note", "website_get_site_state"]
+            "tools": ["website_save_note", "website_search_notes", "website_export_data", "website_get_site_state"]
         },
         {
             "name": "safety_gate",
@@ -149,7 +151,7 @@ How to work:
 - If there are no notes, say so and stop. Otherwise call website_clear_notes with that version; the browser asks the visitor to confirm before anything is deleted.
 - Report only what the tool result says. Never claim notes were deleted on a cancelled or refused result.
 """,
-            "tools": ["website_clear_notes", "website_get_site_state"]
+            "tools": ["website_classify_risk", "website_clear_notes", "website_get_site_state"]
         }
     ]
 }

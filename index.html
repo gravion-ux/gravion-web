@@ -7,6 +7,9 @@
 <meta name="description" content="A small open agent network that runs in your browser: planner, memory keeper and safety gate. Bring your own key.">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="assistant.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#05070d">
 <style>
   :root{
     --bg:#05070d; --ink:#f4f7ff; --muted:#a7b3c9; --faint:#72809a;
@@ -136,6 +139,10 @@
   #notes-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:10px}
   #notes-list li{background:rgba(255,255,255,.05); border:1px solid var(--line);
     border-radius:13px; padding:12px 16px; color:var(--ink); overflow-wrap:anywhere}
+  .mini{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font-weight:650}
+  #notes-list li{display:flex;justify-content:space-between;gap:12px;align-items:center}
+  #search-out{list-style:none;padding:0;display:grid;gap:8px;color:var(--muted)}
+  #export-btn{padding:13px 22px;border:0;border-radius:13px;cursor:pointer;background:linear-gradient(92deg,#0ea47a,var(--blue));color:#fff;font-weight:750}
   #note-status{color:var(--mint); min-height:1.4em; font-size:.93rem}
 
   /* assistant */
@@ -218,6 +225,7 @@
 </style>
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>
+<script type="module" src="demo.js"></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div></div>
@@ -247,6 +255,7 @@
   <div class="cta reveal d3">
     <a class="btn primary" href="#assistant">Ask Gravion AI ↓</a>
     <a class="btn ghost" href="#tools">Try the tools</a>
+    <button class="btn ghost" id="demo-btn" type="button">▶ Watch 30s demo</button>
   </div>
 
   <div class="ai-stage reveal d4" aria-hidden="true">
@@ -269,11 +278,17 @@
 
   <div class="stats reveal d4">
     <div class="stat tilt" data-tilt="7"><b>4</b><span>agents in the network</span></div>
-    <div class="stat tilt" data-tilt="7"><b>4</b><span>callable actions</span></div>
+    <div class="stat tilt" data-tilt="7"><b>9</b><span>callable actions</span></div>
     <div class="stat tilt" data-tilt="7"><b>0</b><span>notes sent to a server</span></div>
     <div class="stat tilt" data-tilt="7"><b>BYOK</b><span>your key, your provider</span></div>
   </div>
 </header>
+
+<div id="demo-bar" hidden role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:60;max-width:min(680px,92vw);background:rgba(8,12,22,.92);border:1px solid rgba(52,245,197,.5);border-radius:18px;padding:16px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(14px)">
+  <b id="demo-step" style="color:var(--mint)"></b>
+  <div id="demo-text" style="margin-top:4px"></div>
+  <button id="demo-stop" type="button" class="mini" style="margin-top:10px">Stop demo</button>
+</div>
 
 <section class="block" id="agents">
   <span class="kicker">The network</span>
@@ -319,6 +334,7 @@
           <button type="submit">Make plan</button>
         </div>
       </form>
+      <p id="plan-progress" class="assistant-note"></p>
       <ol id="plan-out"></ol>
     </section>
 
@@ -327,13 +343,46 @@
       <form id="note-form">
         <label for="note-input">Remember this</label>
         <div class="field">
-          <input type="text" id="note-input" maxlength="500" placeholder="My exam is on Friday">
+          <input type="text" id="note-input" maxlength="500" placeholder="#exam Physics paper is on Friday">
           <button type="submit">Save note</button>
         </div>
       </form>
       <p id="note-status" role="status"></p>
       <p id="notes-empty">No notes yet.</p>
       <ul id="notes-list"></ul>
+    </section>
+    <section class="panel tilt" data-tilt="4" aria-labelledby="brief-heading">
+      <h2 id="brief-heading">Daily brief</h2>
+      <p id="brief-out">Nothing due today.</p>
+      <p id="audit-out" class="assistant-note"></p>
+      <div class="field">
+        <button type="button" id="export-btn">Export my data (JSON)</button>
+        <label class="mini" for="import-file" style="cursor:pointer">Import<input type="file" id="import-file" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <section class="panel tilt" data-tilt="4" aria-labelledby="search-heading">
+      <h2 id="search-heading">Search memory</h2>
+      <form id="search-form">
+        <label for="search-input">Keyword or #tag</label>
+        <div class="field">
+          <input type="text" id="search-input" maxlength="100" placeholder="#exam">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <ul id="search-out"></ul>
+    </section>
+
+    <section class="panel tilt" data-tilt="4" aria-labelledby="risk-heading">
+      <h2 id="risk-heading">Safety gate check</h2>
+      <form id="risk-form">
+        <label for="risk-input">Action you are considering</label>
+        <div class="field">
+          <input type="text" id="risk-input" maxlength="300" placeholder="Delete all my notes">
+          <button type="submit">Classify risk</button>
+        </div>
+      </form>
+      <p id="risk-out" role="status"></p>
     </section>
   </div>
 </section>

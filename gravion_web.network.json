@@ -1,11 +1,13 @@
 {
   "metadata": {
-    "description": "Plan a goal, remember notes in your browser, and forget them only with your approval.",
+    "description": "Dated plans with progress, tagged searchable notes, daily brief, safety risk gate with audit log \u2014 forget only with your approval.",
     "sample_queries": [
-      "What can this site do?",
-      "Remember that my exam is on Friday",
-      "Forget all my notes",
-      "Book me a flight to Dubai"
+      "Plan: learn Python in 30 days",
+      "Remember #exam physics paper is on Friday",
+      "Search my notes for exam",
+      "What is due today?",
+      "Is deleting all notes safe?",
+      "Forget all my notes"
     ]
   },
   "llm_config": {
@@ -26,7 +28,7 @@
     {
       "name": "gravion_assistant",
       "function": {
-        "description": "Helps a visitor plan a goal and remember notes, with a safety gate before anything is deleted.",
+        "description": "Plans goals with dated milestones, remembers tagged notes, gives a daily brief, and safety-gates anything destructive.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -40,9 +42,10 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help one visitor plan goals and remember notes on this page, using a planner, a memory keeper and a safety gate.\n{grounding_rules}\nHow to work:\n- For making a plan, delegate to planner. For saving or reading notes, delegate to memory_keeper. For deleting notes, delegate to safety_gate and never delete any other way.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help one visitor plan goals, remember notes and stay safe on this page, using a planner, a memory keeper and a safety gate.\n{grounding_rules}\nHow to work:\n- Plans and step completion: delegate to planner. Saving, searching or exporting notes: delegate to memory_keeper. Deleting notes or judging whether an action is risky: delegate to safety_gate, never delete any other way.\n- For 'what is due today' call website_daily_brief yourself and report it.\n{cruse_rules}\n",
       "tools": [
         "website_get_site_state",
+        "website_daily_brief",
         "planner",
         "memory_keeper",
         "safety_gate"
@@ -51,7 +54,7 @@
     {
       "name": "planner",
       "function": {
-        "description": "Makes an ordered step plan for a goal using the site's plan action.",
+        "description": "Makes dated milestone plans and tracks step completion using the site's plan actions.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -65,16 +68,17 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant by planning. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_make_plan with the visitor's goal, then return its steps exactly, in order.\n- Return the facts and any missing details as short plain text. Do not ask the visitor questions yourself.\n",
+      "instructions": "\nYou help the {site_name} assistant by planning. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_make_plan with the visitor's goal exactly, then return domain, days, first action today and the dated steps in order.\n- If the visitor finished a step, call website_complete_step and report progress and the next step.\n- Return short plain text. Do not ask the visitor questions yourself.\n",
       "tools": [
         "website_make_plan",
+        "website_complete_step",
         "website_get_site_state"
       ]
     },
     {
       "name": "memory_keeper",
       "function": {
-        "description": "Saves and reads the visitor's notes in this browser.",
+        "description": "Saves, searches and exports the visitor's tagged notes in this browser.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -88,16 +92,18 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant with notes. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- To remember, call website_save_note once with the exact note. To recall, call website_get_site_state and return the notes it shows.\n- Never delete notes; that is safety_gate's job.\n- Return short plain text. Do not ask the visitor questions yourself.\n",
+      "instructions": "\nYou help the {site_name} assistant with notes. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- To remember, call website_save_note once with the exact note. To recall specific notes, call website_search_notes. For all notes, call website_get_site_state. For export, call website_export_data.\n- Never delete notes; that is safety_gate's job.\n- Return short plain text. Do not ask the visitor questions yourself.\n",
       "tools": [
         "website_save_note",
+        "website_search_notes",
+        "website_export_data",
         "website_get_site_state"
       ]
     },
     {
       "name": "safety_gate",
       "function": {
-        "description": "Deletes all saved notes, only after the visitor confirms in the browser dialog.",
+        "description": "Classifies action risk and deletes notes only after the visitor confirms in the browser dialog.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -111,8 +117,9 @@
           ]
         }
       },
-      "instructions": "\nYou are the safety gate for {site_name}. Your answer goes to the assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- First call website_get_site_state in this turn to read the current version and note count.\n- If there are no notes, say so and stop. Otherwise call website_clear_notes with that version; the browser asks the visitor to confirm before anything is deleted.\n- Report only what the tool result says. Never claim notes were deleted on a cancelled or refused result.\n",
+      "instructions": "\nYou are the safety gate for {site_name}. Your answer goes to the assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- To judge an action, call website_classify_risk and report level, why, confirmation needed and allowed here.\n- To delete notes: first call website_get_site_state in this turn for the current version and count. If no notes, say so and stop. Otherwise call website_clear_notes with that version; the browser asks the visitor to confirm.\n- Report only what the tool result says. Never claim deletion on a cancelled or refused result.\n",
       "tools": [
+        "website_classify_risk",
         "website_clear_notes",
         "website_get_site_state"
       ]
@@ -126,8 +133,28 @@
       "toolbox": "website_make_plan"
     },
     {
+      "name": "website_complete_step",
+      "toolbox": "website_complete_step"
+    },
+    {
       "name": "website_save_note",
       "toolbox": "website_save_note"
+    },
+    {
+      "name": "website_search_notes",
+      "toolbox": "website_search_notes"
+    },
+    {
+      "name": "website_daily_brief",
+      "toolbox": "website_daily_brief"
+    },
+    {
+      "name": "website_classify_risk",
+      "toolbox": "website_classify_risk"
+    },
+    {
+      "name": "website_export_data",
+      "toolbox": "website_export_data"
     },
     {
       "name": "website_clear_notes",
