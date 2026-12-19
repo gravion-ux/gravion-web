@@ -7,15 +7,15 @@
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
+  --ns-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ns-bg: #0a0f1c;
+  --ns-fg: #f4f7ff;
   --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-accent: #7c3aed;
+  --ns-border: rgba(255,255,255,.14);
+  --ns-panelbg: #0d1424;
+  --ns-msgbg: #16203a;
+  --ns-muted: #a7b3c9;
 }
 
 .assistant-panels {
@@ -57,7 +57,7 @@
    their dark text. Keep the runtime's own backgrounds. */
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
-#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-w-choice:disabled:hover { background: #1b2947; }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */
 #agent-app .ns-consent { background: #fffbeb; }
@@ -79,7 +79,8 @@ body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
 body > dialog button { margin-right: 8px; }
 /* site.js's dialog: the details in two columns, and a plain decline button, so the two
    choices do not look the same. */
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 24px; font: 16px system-ui, sans-serif; background: #0d1424; color: #f4f7ff; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.assistant-review::backdrop { background: rgba(3,5,10,.72); backdrop-filter: blur(6px); }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }

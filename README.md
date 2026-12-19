@@ -37,15 +37,16 @@ node <skill>/scripts/build_network.mjs gravion_web.hocon --manifest agent-manife
 node --test "tests/*.test.mjs"   # 4/4 pass, 19 Dec 2026
 ```
 
-## Hosting (next step, needs approval)
+## Hosting
 
-Any static HTTPS host. Public files (`agent-manifest.json`,
-`gravion_web.network.json`, `links.json`, `.well-known/*`, `bridge/*`)
-need `Access-Control-Allow-Origin: *` so other agent sites can call it.
+Live free on GitHub Pages: https://gravion-ux.github.io/gravion-web/
+(19 Dec 2026, premium dark-glass redesign). Public files
+(`agent-manifest.json`, `gravion_web.network.json`, `links.json`,
+`.well-known/*`, `bridge/*`) are served from the same origin.
 
 ## Honest limits
 
 - Chat needs the visitor's own LLM key (BYOK); the page tools work without it.
 - Notes are per-browser localStorage, max 50, not synced anywhere.
 - No email, payments, booking or buying — the assistant says so plainly.
-- Not hosted publicly yet; no Devpost submission made.
+- Hosted on GitHub Pages; no Devpost submission made yet.
