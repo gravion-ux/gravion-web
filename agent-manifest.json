@@ -1,0 +1,81 @@
+{
+  "brand": "Gravion Web Assistant",
+  "networks": [
+    {
+      "name": "gravion_web",
+      "front_man": "gravion_assistant",
+      "hocon": "./gravion_web.network.json",
+      "description": "A small open agent network in your browser: plan a goal, remember notes, and forget them only with your approval.",
+      "tags": [
+        "agentified-website",
+        "personal-agent",
+        "planning",
+        "memory"
+      ],
+      "sample_queries": [
+        "What can this site do?",
+        "Remember that my exam is on Friday",
+        "Forget all my notes",
+        "Book me a flight to Dubai"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gravion_web",
+    "front_man": "gravion_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gravion_web",
+        "front_man": "gravion_assistant",
+        "aliases": [
+          "gravion_web",
+          "gravion_assistant"
+        ],
+        "url": "gravion_web"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "make_plan",
+      "save_note",
+      "clear_notes"
+    ]
+  }
+}

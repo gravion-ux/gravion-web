@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravion Web — an open agentic website</title>
+<meta name="description" content="A small open agent network that runs in your browser: planner, memory keeper and safety gate. Bring your own key.">
+<link rel="stylesheet" href="assistant.css">
+<style>
+  :root { --ns-primary:#1d4ed8; --ns-accent:#1d4ed8; }
+  body { font-family: system-ui, sans-serif; margin:0; background:#f6f7fb; color:#111827; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2.4rem; margin: 0 0 8px; }
+  .lede { font-size: 1.1rem; color:#374151; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:24px 0; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px; }
+  .card h3 { margin:0 0 6px; }
+  section.panel { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:20px; margin:18px 0; }
+  input[type=text] { width:min(520px,90%); padding:10px; border:1px solid #d1d5db; border-radius:8px; }
+  button { background:#1d4ed8; color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; }
+  footer { color:#6b7280; font-size:.9rem; margin-top:32px; }
+  code { background:#eef2ff; padding:1px 5px; border-radius:5px; }
+</style>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+  <h1>Gravion Web</h1>
+  <p class="lede">An open agentic website by Priyanshu Kumar Thakur. A small network of agents —
+  a planner, a memory keeper and a safety gate — runs entirely in your browser.
+  Any other agentic site can discover it from its public
+  <a href="agent-manifest.json">agent manifest</a> and call it. Anything that
+  deletes waits for your approval. Bring your own key, or just use the page.</p>
+
+  <div class="cards">
+    <div class="card"><h3>Planner</h3><p>Breaks a goal into ordered steps, each with its safety note.</p></div>
+    <div class="card"><h3>Memory keeper</h3><p>Remembers notes in this browser only. Nothing goes to a server.</p></div>
+    <div class="card"><h3>Safety gate</h3><p>The only agent that can delete, and only after you confirm.</p></div>
+  </div>
+
+  <section class="panel" aria-labelledby="plan-heading">
+    <h2 id="plan-heading">Plan a goal</h2>
+    <form id="plan-form">
+      <label for="goal-input">Your goal</label><br>
+      <input type="text" id="goal-input" maxlength="300" placeholder="Learn Python in 30 days">
+      <button type="submit">Make plan</button>
+    </form>
+    <ol id="plan-out"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Your notes (this browser only)</h2>
+    <form id="note-form">
+      <label for="note-input">Remember this</label><br>
+      <input type="text" id="note-input" maxlength="500" placeholder="My exam is on Friday">
+      <button type="submit">Save note</button>
+    </form>
+    <p id="note-status" role="status"></p>
+    <p id="notes-empty">No notes yet.</p>
+    <ul id="notes-list"></ul>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Gravion Web</h2>
+    <p>Ask it to plan a goal, remember a note, or forget everything. It cannot send email, pay, book or buy anything.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Priyanshu Kumar Thakur · <a href="https://github.com/gravion-ux">github.com/gravion-ux</a> ·
+    Network file: <code>gravion_web.network.json</code> · Manifest: <code>agent-manifest.json</code></p>
+  </footer>
+</main>
+</body>
+</html>

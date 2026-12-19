@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "gravion_web"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
