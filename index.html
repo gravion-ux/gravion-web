@@ -151,6 +151,66 @@
   .reveal{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
   .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
   @keyframes rise{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
+  /* ===== 3D modern layer: tilt, parallax, depth, glow ===== */
+  .scene{perspective:1200px}
+  .tilt{transform-style:preserve-3d; will-change:transform; position:relative}
+  .tilt::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 45%);
+    opacity:0; transition:opacity .3s ease}
+  .tilt:hover::after{opacity:1}
+  .tilt .lift{transform:translateZ(38px)}
+  .tilt .lift-sm{transform:translateZ(22px)}
+  .card,.stat,section.panel{box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+  .card:hover{box-shadow:0 34px 70px rgba(0,0,0,.55),0 0 42px rgba(91,140,255,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+  .stat b{background:linear-gradient(92deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Gravion AI core */
+  .ai-stage{position:relative; margin:56px auto 6px; max-width:860px; height:340px;
+    perspective:1100px; display:grid; place-items:center}
+  .ai-floor{position:absolute; left:50%; bottom:-34px; width:720px; height:260px;
+    transform:translateX(-50%) rotateX(68deg); transform-origin:center;
+    background-image:linear-gradient(rgba(52,245,197,.20) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(91,140,255,.20) 1px,transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 20%,transparent 72%)}
+  .ai-core-wrap{position:relative; width:210px; height:210px; transform-style:preserve-3d;
+    animation:floaty 6s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotateX(6deg)}50%{transform:translateY(-16px) rotateX(-4deg)}}
+  .ai-core{position:absolute; inset:34px; border-radius:50%; display:grid; place-items:center;
+    font-size:2.6rem; font-weight:900; color:#04121a;
+    background:radial-gradient(circle at 32% 28%,#d8fff3,var(--mint) 34%,var(--blue) 68%,var(--violet));
+    box-shadow:inset -18px -22px 44px rgba(0,0,0,.35),inset 12px 14px 30px rgba(255,255,255,.45);
+}
+  .ai-glow{position:absolute; inset:-30px; border-radius:50%; background:radial-gradient(circle,rgba(52,245,197,.38),rgba(91,140,255,.16) 55%,transparent 72%); filter:blur(18px)}
+  .ring{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(52,245,197,.4);
+    transform:rotateX(72deg); animation:spin 14s linear infinite}
+  .ring.r2{inset:-26px; border-color:rgba(167,139,250,.4); transform:rotateX(64deg) rotateY(18deg); animation-duration:22s; animation-direction:reverse}
+  .ring.r3{inset:16px; border-style:dashed; border-color:rgba(91,140,255,.5); transform:rotateX(78deg) rotateY(-14deg); animation-duration:9s}
+  @keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+  .chip3d{position:absolute; padding:10px 16px; border-radius:999px; font-size:.88rem; font-weight:750;
+    background:rgba(13,20,36,.78); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(12px);
+    box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 26px rgba(91,140,255,.18); white-space:nowrap;
+    animation:floaty 7s ease-in-out infinite}
+  .chip3d small{display:block; font-weight:600; color:var(--muted); font-size:.74rem}
+  .chip3d.c1{left:2%; top:16%} .chip3d.c2{right:2%; top:10%; animation-delay:-2s}
+  .chip3d.c3{left:6%; bottom:8%; animation-delay:-4s} .chip3d.c4{right:5%; bottom:14%; animation-delay:-1s}
+  @media(max-width:720px){.ai-stage{height:300px}.chip3d{font-size:.78rem;padding:8px 12px}
+    .chip3d.c1{left:0}.chip3d.c2{right:0}.chip3d.c3{left:0}.chip3d.c4{right:0}}
+  .ai-status{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+  .ai-status .pill{backdrop-filter:blur(10px)}
+  .ai-status b{color:var(--ink)}
+  #assistant{position:relative; box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 60px rgba(124,58,237,.18)}
+  #assistant::before{content:""; position:absolute; inset:-1px; border-radius:29px; padding:1px; pointer-events:none;
+    background:linear-gradient(135deg,rgba(52,245,197,.7),rgba(91,140,255,.25),rgba(167,139,250,.7));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude}
+  .quick{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 4px}
+  .quick a{padding:9px 16px; border-radius:999px; border:1px solid var(--line);
+    background:rgba(255,255,255,.05); color:var(--ink); font-size:.92rem; font-weight:650;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .quick a:hover{text-decoration:none; transform:translateY(-2px); border-color:rgba(52,245,197,.55);
+    box-shadow:0 10px 26px rgba(52,245,197,.18)}
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important; transition:none!important}
     html{scroll-behavior:auto}
@@ -168,7 +228,7 @@
     <div class="nav-links">
       <a href="#agents">Agents</a>
       <a href="#tools">Tools</a>
-      <a href="#assistant">Assistant</a>
+      <a href="#assistant">Gravion AI</a>
       <a href="agent-manifest.json">Manifest</a>
     </div>
     <span class="pill"><span class="dot"></span> Live in your browser</span>
@@ -185,15 +245,33 @@
   <a href="agent-manifest.json">agent manifest</a> and call it. Anything that
   deletes waits for your approval. Bring your own key, or just use the page.</p>
   <div class="cta reveal d3">
-    <a class="btn primary" href="#assistant">Ask Gravion Web ↓</a>
+    <a class="btn primary" href="#assistant">Ask Gravion AI ↓</a>
     <a class="btn ghost" href="#tools">Try the tools</a>
   </div>
 
+  <div class="ai-stage reveal d4" aria-hidden="true">
+    <div class="ai-floor"></div>
+    <div class="ai-core-wrap" data-parallax="14">
+      <div class="ai-glow"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="ai-core">G</div>
+    </div>
+    <div class="chip3d c1" data-parallax="26">Planner<small>goal → ordered steps</small></div>
+    <div class="chip3d c2" data-parallax="20">Memory keeper<small>notes stay in your browser</small></div>
+    <div class="chip3d c3" data-parallax="30">Safety gate<small>deletes only after you confirm</small></div>
+    <div class="chip3d c4" data-parallax="24">Gravion AI<small>bring your own key</small></div>
+  </div>
+  <div class="ai-status reveal d4">
+    <span class="pill"><span class="dot"></span> <b>Gravion AI</b>&nbsp;in this page</span>
+    <span class="pill">Local tools&nbsp;<b>on</b></span>
+    <span class="pill">Chat&nbsp;<b>your key, your provider</b></span>
+    <span class="pill">Memory&nbsp;<b>this browser only</b></span>
+  </div>
+
   <div class="stats reveal d4">
-    <div class="stat"><b>4</b><span>agents in the network</span></div>
-    <div class="stat"><b>4</b><span>callable actions</span></div>
-    <div class="stat"><b>0</b><span>notes sent to a server</span></div>
-    <div class="stat"><b>BYOK</b><span>your key, your provider</span></div>
+    <div class="stat tilt" data-tilt="7"><b>4</b><span>agents in the network</span></div>
+    <div class="stat tilt" data-tilt="7"><b>4</b><span>callable actions</span></div>
+    <div class="stat tilt" data-tilt="7"><b>0</b><span>notes sent to a server</span></div>
+    <div class="stat tilt" data-tilt="7"><b>BYOK</b><span>your key, your provider</span></div>
   </div>
 </header>
 
@@ -203,23 +281,23 @@
   <p class="sub">The assistant delegates. Each agent does one job well, and the
   dangerous one asks first.</p>
   <div class="cards">
-    <div class="card">
+    <div class="card tilt" data-tilt="10">
       <div class="num">01</div>
-      <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34f5c5" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="17" r="3"/></svg></div>
+      <div class="icon lift" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34f5c5" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="17" r="3"/></svg></div>
       <h3>Planner</h3>
       <p>Breaks a goal into ordered steps, each with its safety note.</p>
       <span class="tag">read-only</span>
     </div>
-    <div class="card">
+    <div class="card tilt" data-tilt="10">
       <div class="num">02</div>
-      <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
+      <div class="icon lift" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
       <h3>Memory keeper</h3>
       <p>Remembers notes in this browser only. Nothing goes to a server.</p>
       <span class="tag">local only</span>
     </div>
-    <div class="card">
+    <div class="card tilt" data-tilt="10">
       <div class="num">03</div>
-      <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="icon lift" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <h3>Safety gate</h3>
       <p>The only agent that can delete, and only after you confirm.</p>
       <span class="tag">asks first</span>
@@ -232,7 +310,7 @@
   <h2>Use the page directly</h2>
   <p class="sub">The tools below work with no account and no key. Your notes never leave this browser.</p>
   <div class="panels">
-    <section class="panel" aria-labelledby="plan-heading">
+    <section class="panel tilt" data-tilt="4" aria-labelledby="plan-heading">
       <h2 id="plan-heading">Plan a goal</h2>
       <form id="plan-form">
         <label for="goal-input">Your goal</label>
@@ -244,7 +322,7 @@
       <ol id="plan-out"></ol>
     </section>
 
-    <section class="panel" aria-labelledby="notes-heading">
+    <section class="panel tilt" data-tilt="4" aria-labelledby="notes-heading">
       <h2 id="notes-heading">Your notes (this browser only)</h2>
       <form id="note-form">
         <label for="note-input">Remember this</label>
@@ -261,9 +339,15 @@
 </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <span class="kicker">Bring your own key</span>
-  <h2 id="assistant-heading">Ask Gravion Web</h2>
-  <p>Ask it to plan a goal, remember a note, or forget everything. It cannot send email, pay, book or buy anything.</p>
+  <span class="kicker">Gravion AI · Bring your own key</span>
+  <h2 id="assistant-heading">Ask Gravion AI</h2>
+  <p>Gravion AI is integrated right into this page: ask it to plan a goal, remember a note, or forget everything. It delegates to the planner, memory keeper and safety gate above — and it cannot send email, pay, book or buy anything.</p>
+  <div class="quick">
+    <a href="#tools">Plan a goal</a>
+    <a href="#tools">Remember a note</a>
+    <a href="agent-manifest.json">See the agent manifest</a>
+    <a href="#agents">Meet the agents</a>
+  </div>
   <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
   <div id="agent-app">
@@ -283,5 +367,31 @@
   </div>
 </footer>
 </div>
+<script>
+(function(){
+  var fine = matchMedia('(pointer:fine)').matches;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fine || calm) return;
+  document.querySelectorAll('[data-tilt]').forEach(function(el){
+    var max = parseFloat(el.dataset.tilt) || 8;
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', (x*100)+'%');
+      el.style.setProperty('--my', (y*100)+'%');
+      el.style.transform = 'perspective(900px) rotateX('+((0.5-y)*max)+'deg) rotateY('+((x-0.5)*max)+'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave', function(){ el.style.transform=''; });
+  });
+  var layers = document.querySelectorAll('[data-parallax]');
+  addEventListener('pointermove', function(e){
+    var dx = e.clientX/innerWidth - .5, dy = e.clientY/innerHeight - .5;
+    layers.forEach(function(el){
+      var d = parseFloat(el.dataset.parallax) || 12;
+      el.style.translate = (dx*d)+'px '+(dy*d)+'px';
+    });
+  }, {passive:true});
+})();
+</script>
 </body>
 </html>

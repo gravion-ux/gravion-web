@@ -40,7 +40,7 @@ node --test "tests/*.test.mjs"   # 4/4 pass, 19 Dec 2026
 ## Hosting
 
 Live free on GitHub Pages: https://gravion-ux.github.io/gravion-web/
-(19 Dec 2026, premium dark-glass redesign). Public files
+(19 Dec 2026, 3D modern redesign: tilt cards, parallax Gravion AI core, glow/depth; Gravion AI assistant prominent, BYOK). Public files
 (`agent-manifest.json`, `gravion_web.network.json`, `links.json`,
 `.well-known/*`, `bridge/*`) are served from the same origin.
 
