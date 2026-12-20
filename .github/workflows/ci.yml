@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          bad = []
+          for path in glob.glob("*.json") + glob.glob("bridge/*.json") + glob.glob(".well-known/*.json"):
+              try:
+                  json.load(open(path))
+              except Exception as exc:
+                  bad.append(f"{path}: {exc}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print("JSON files valid")
+          PY
+      - name: Run tests
+        run: node --test "tests/*.test.mjs"
