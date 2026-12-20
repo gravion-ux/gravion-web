@@ -71,11 +71,44 @@ const DOMAINS = [
       "Deliver the first win fast; ask for a testimonial",
       "Raise price, productise, repeat what worked"] },
 ];
+DOMAINS.push(
+  { id: "content", match: /video|reel|youtube|content|channel|audience/i,
+    phases: ["Pick one viewer and one painful question they search for",
+      "Script the hook first: result in the first 3 seconds",
+      "Shoot rough, edit tight: captions synced, no dead air",
+      "Publish, pin a question, reply to every early comment",
+      "Read retention, remake the winner better"] },
+  { id: "travel", match: /travel|trip|visa|flight|hotel|tour/i,
+    phases: ["Fix dates, budget ceiling and must-see list",
+      "Documents first: passport, visa, insurance, copies offline",
+      "Book refundable transport and stay near transit",
+      "Day-wise rough route with one anchor per day",
+      "Pack light, money split in two places, share itinerary"] },
+);
 const GENERIC = ["Define done: what finished looks like, in one sentence",
   "List what you already have: time, tools, budget, people",
   "Do the smallest first piece today and note the result",
   "Review, fix the biggest blocker, repeat",
   "Save what worked so the next plan starts smarter"];
+
+export function parseEffort(text) {
+  const m = String(text).match(/(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\s*(a day|per day|daily)?/i);
+  if (!m) return { minutesPerDay: 60, label: "about 1 hour a day" };
+  let mins = parseFloat(m[1]) * (/hour|hr/i.test(m[2]) ? 60 : 1);
+  mins = Math.min(720, Math.max(10, Math.round(mins)));
+  return { minutesPerDay: mins, label: mins >= 60 ? `about ${+(mins/60).toFixed(1)} hours a day` : `about ${mins} minutes a day` };
+}
+
+export function summarizeRepos(repos) {
+  const list = Array.isArray(repos) ? repos.filter((r) => r && !r.fork) : [];
+  return {
+    authored: list.length,
+    stars: list.reduce((n, r) => n + (r.stargazers_count || 0), 0),
+    latest: list.slice().sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)))
+      .slice(0,5).map((r)=>({ name:r.name, url:r.html_url, stars:r.stargazers_count||0,
+        language:r.language||"", updated:String(r.updated_at||"").slice(0,10) })),
+  };
+}
 
 export function parseDays(text) {
   const m = String(text).match(/(\d+)\s*(day|week|month)/i);
@@ -201,22 +234,26 @@ export class GravionPage {
     const domain = DOMAINS.find((d) => d.match.test(text));
     const phases = domain ? domain.phases : GENERIC;
     const days = parseDays(text);
+    const effort = parseEffort(text);
     const today = new Date();
     const steps = phases.map((action, i) => {
       const day = Math.max(1, Math.round(((i + 1) / phases.length) * days));
       const due = new Date(today.getTime() + (day - 1) * 86400000);
       return { id: uid("step"), step: i + 1, action, day,
         due: due.toISOString().slice(0, 10),
+        effort: effort.label,
+        deliverable: i === phases.length - 1 ? "finished result you can show" : "visible progress you can point to",
+        check: "done only when you can show it, not when you feel it",
         safety: i === 0 ? "read-only" : "visitor acts", done: false };
     });
     const plan = { id: uid("plan"), goal: text, domain: domain ? domain.id : "general",
-      days, createdAt: today.toISOString(), steps };
+      days, effort, createdAt: today.toISOString(), steps };
     this.plans = [plan, ...this.plans].slice(0, MAX_PLANS);
     this.version += 1;
     this.logAudit("make_plan", text);
     this.persist();
     this.render();
-    return { ok: true, planId: plan.id, goal: text, domain: plan.domain, days,
+    return { ok: true, planId: plan.id, goal: text, domain: plan.domain, days, effort,
       firstActionToday: steps[0].action, steps };
   }
 
@@ -355,7 +392,7 @@ export class GravionPage {
         box.type = "checkbox"; box.checked = s.done;
         box.addEventListener("change", () => { if (box.checked) App.page.completeStep(plan.id, s.id); });
         const span = document.createElement("span");
-        span.textContent = ` Day ${s.day} (${s.due}): ${s.action}`;
+        span.textContent = ` Day ${s.day} (${s.due}): ${s.action}` + (s.effort ? ` — ${s.effort}` : "");
         if (s.done) span.style.textDecoration = "line-through";
         label.append(box, span);
         li.append(label);
@@ -428,6 +465,27 @@ if (typeof document !== "undefined") {
       a.click();
       URL.revokeObjectURL(a.href);
     });
+    const gh = document.querySelector("#github-live");
+    if (gh) {
+      fetch("https://api.github.com/users/gravion-ux/repos?per_page=100&sort=updated")
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((repos) => {
+          const sum = summarizeRepos(repos);
+          gh.replaceChildren();
+          const head = document.createElement("p");
+          head.textContent = `Live from GitHub right now: ${sum.authored} authored public repos in the latest 100 · ${sum.stars} stars on them. Latest work:`;
+          gh.append(head);
+          const ul = document.createElement("ul"); ul.id = "search-out";
+          for (const r of sum.latest) {
+            const li = document.createElement("li");
+            const a = document.createElement("a"); a.href = r.url; a.textContent = r.name;
+            li.append(a, document.createTextNode(` — ${r.language || "code"} · ★ ${r.stars} · updated ${r.updated}`));
+            ul.append(li);
+          }
+          gh.append(ul);
+        })
+        .catch(() => { gh.textContent = "Live GitHub data could not load right now — the profile link below still works."; });
+    }
     document.querySelector("#import-file")?.addEventListener("change", async (event) => {
       const file = event.target.files[0];
       if (!file) return;

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { GravionPage, parseDays } from "../script.js";
+import { GravionPage, parseDays, parseEffort, summarizeRepos } from "../script.js";
 import { registerActions } from "../site-actions.js";
 import { AssistantMount } from "../site.js";
 
@@ -104,4 +104,27 @@ test("delete dialog refuses stale version, shows count otherwise", () => {
   const refusal = AssistantMount.dialogContent({ action: "clear_notes", origin: "https://x.example", effect: "irreversible", arguments: { expectedVersion: 999 } });
   assert.ok(refusal.refusal);
   assert.equal(AssistantMount.DIALOGS.clear_notes.confirm, "Delete all notes");
+});
+
+test("planner effort, new domains, step deliverables", () => {
+  assert.equal(parseEffort("2 hours a day").minutesPerDay, 120);
+  assert.equal(parseEffort("45 minutes daily").minutesPerDay, 45);
+  const page = new GravionPage(memStorage());
+  const plan = page.makePlan("Grow my YouTube channel in 30 days, 2 hours a day");
+  assert.equal(plan.domain, "content");
+  assert.equal(plan.effort.minutesPerDay, 120);
+  assert.ok(plan.steps.every((x) => x.deliverable && x.check && x.effort));
+  assert.equal(page.makePlan("Plan a trip to Japan in 2 weeks").domain, "travel");
+});
+
+test("live github summary ignores forks, ranks latest", () => {
+  const sum = summarizeRepos([
+    { name: "a", fork: false, stargazers_count: 3, html_url: "u/a", language: "JS", updated_at: "2026-12-20T00:00:00Z" },
+    { name: "b", fork: true, stargazers_count: 99, html_url: "u/b", updated_at: "2026-12-21T00:00:00Z" },
+    { name: "c", fork: false, stargazers_count: 2, html_url: "u/c", updated_at: "2026-12-19T00:00:00Z" },
+  ]);
+  assert.equal(sum.authored, 2);
+  assert.equal(sum.stars, 5);
+  assert.equal(sum.latest[0].name, "a");
+  assert.deepEqual(summarizeRepos(null), { authored: 0, stars: 0, latest: [] });
 });

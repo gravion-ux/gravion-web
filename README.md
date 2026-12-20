@@ -40,7 +40,7 @@ node <skill>/scripts/serve_site.mjs . --port 8091
 
 ```bash
 node <skill>/scripts/build_network.mjs gravion_web.hocon --manifest agent-manifest.json --check
-node --test "tests/*.test.mjs"   # 7/7 pass, 19 Dec 2026
+node --test "tests/*.test.mjs"   # 9/9 pass, 20 Dec 2026
 ```
 
 ## Hosting
@@ -49,6 +49,12 @@ Live free on GitHub Pages: https://gravion-ux.github.io/gravion-web/
 (19 Dec 2026, 3D modern redesign: tilt cards, parallax Gravion AI core, glow/depth; Gravion AI assistant prominent, BYOK). Public files
 (`agent-manifest.json`, `gravion_web.network.json`, `links.json`,
 `.well-known/*`, `bridge/*`) are served from the same origin.
+
+20 Dec 2026 upgrade: live GitHub proof panel (real external data, no key),
+BYOK 3-step guide, planner effort parsing + content/travel domains +
+deliverable/check per step, SEO/OpenGraph/JSON-LD/robots/sitemap,
+skip-link + focus styles + mobile polish, proof stats (18 vendor credits,
+Gravion Bot engine 90.5/100).
 
 ## Honest limits
 

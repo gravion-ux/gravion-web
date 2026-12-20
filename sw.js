@@ -1,5 +1,5 @@
 // Offline shell: page tools keep working with no network.
-const CACHE = "gravion-web-v2";
+const CACHE = "gravion-web-v3";
 const CORE = ["./", "index.html", "script.js", "site.js", "site-actions.js",
   "demo.js", "assistant.css", "agent-manifest.json", "gravion_web.network.json",
   "manifest.webmanifest", "icon.svg"];

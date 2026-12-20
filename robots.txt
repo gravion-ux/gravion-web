@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gravion-ux.github.io/gravion-web/sitemap.xml
