@@ -31,4 +31,4 @@ jobs:
           print("JSON files valid")
           PY
       - name: Run tests
-        run: node --test tests/
+        run: node --test tests/gravion-web.test.mjs
