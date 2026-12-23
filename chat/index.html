@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravion AI — Chat</title>
+<meta name="description" content="Chat with Gravion AI by Priyanshu Kumar Thakur. Gravion Lite runs fully in your browser, no sign-in. Gravion Pro/Max connect to your own API key.">
+<link rel="canonical" href="https://gravion-ux.github.io/gravion-web/chat/">
+<meta name="author" content="Priyanshu Kumar Thakur">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="logo">G</span><div><strong>GRAVION AI</strong><small>by Priyanshu Kumar Thakur</small></div></div>
+    <button class="new-chat" id="newChat">+ New chat</button>
+    <div class="history" id="history"></div>
+    <div class="side-foot">
+      <a href="../">Gravion Web</a>
+      <a href="https://gravion-ux.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://github.com/gravion-ux/gravion-ai" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="model-wrap">
+        <select id="model" aria-label="Model">
+          <option value="lite">Gravion Lite · free, in-browser</option>
+          <option value="pro">Gravion Pro · your API key</option>
+          <option value="max">Gravion Max · your API key</option>
+        </select>
+      </div>
+      <span class="badge" id="modeBadge">No sign-in</span>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+    </header>
+    <section class="chat" id="chat">
+      <div class="hero" id="hero">
+        <div class="hero-logo">G</div>
+        <h1>Namaste, I'm Gravion AI</h1>
+        <p>Gravion Lite runs 100% in your browser — no sign-in, nothing leaves this device.<br>
+        Switch to Pro/Max and add your own API key for full AI chat.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+    <footer class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message Gravion AI…"></textarea>
+        <button id="send" aria-label="Send">↑</button>
+      </div>
+      <p class="fine">Lite answers from a built-in knowledge base + local tools. Pro/Max use your own key, stored only in this browser.</p>
+    </footer>
+  </main>
+</div>
+<dialog id="settings">
+  <form method="dialog" class="settings-form">
+    <h2>Gravion Pro / Max settings</h2>
+    <p>Connect any OpenAI-compatible API with your own key. It is stored only in this browser and sent only to the endpoint you set.</p>
+    <label>API endpoint<input id="cfgEndpoint" placeholder="https://api.example.com/v1"></label>
+    <label>API key<input id="cfgKey" type="password" placeholder="your API key" autocomplete="off"></label>
+    <label>Pro model name<input id="cfgPro" placeholder="model name for Pro"></label>
+    <label>Max model name<input id="cfgMax" placeholder="model name for Max"></label>
+    <div class="settings-actions">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button id="cfgSave" value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="chat.js"></script>
+</body>
+</html>
