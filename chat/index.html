@@ -68,6 +68,7 @@
       <div><strong>Mochi</strong><small id="petMood">PetForge companion · ready</small></div>
     </div>
     <nav class="side-foot">
+      <a href="#pricing" id="sidePricing">Pricing</a>
       <a href="../">Gravion Web</a>
       <a href="https://gravion-ux.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
       <a href="https://github.com/gravion-ux/gravion-ai" target="_blank" rel="noopener">GitHub</a>
@@ -87,6 +88,7 @@
       </div>
       <span class="badge" id="modeBadge"><span class="dot"></span>No sign-in</span>
       <span class="spacer"></span>
+      <button class="pricing-link" id="pricingBtn">Pricing</button>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Dark / light">◐</button>
       <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="API settings">⚙</button>
     </header>
@@ -104,6 +106,73 @@
         <div class="feature-row">
           <span>🔒 Private by design</span><span>⚡ Instant, in-browser</span><span>🔑 Bring your own key</span>
         </div>
+
+        <section class="pricing" id="pricing" aria-label="Gravion pricing">
+          <p class="eyebrow">PRICING</p>
+          <h2>Free to start. <span class="grad">Serious when you are.</span></h2>
+          <p class="pricing-sub">Chat is free forever. Pay only for the security tools bundle
+          or a manual review by Priyanshu Kumar Thakur — 18 vendor changelog credits, lab-verified findings.</p>
+
+          <div class="price-grid">
+            <article class="price-card">
+              <h3>Gravion Lite</h3>
+              <p class="price">$0 <small>forever</small></p>
+              <ul>
+                <li>In-browser chat, no sign-in</li>
+                <li>Mochi PetForge companion</li>
+                <li>Local tools: calculator, hash, base64, passwords</li>
+                <li>Security knowledge base built in</li>
+                <li>Nothing leaves your device</li>
+              </ul>
+              <button class="price-cta ghost" id="liteCta">Start chatting</button>
+            </article>
+
+            <article class="price-card">
+              <h3>Tools Bundle</h3>
+              <p class="price">$9<small>/mo</small> <span class="price-alt">or $79/yr · India ₹499/mo</span></p>
+              <ul>
+                <li>wp-cve-hunter + llm-redteam-kit</li>
+                <li>Security checklists &amp; report templates</li>
+                <li>Pro/Max BYOK chat unlock</li>
+                <li>Updates while subscribed</li>
+                <li>Private repo / license delivery</li>
+              </ul>
+              <a class="price-cta ghost" href="https://www.fiverr.com/ig_priyanshu" target="_blank" rel="noopener">Get the Tools Bundle</a>
+            </article>
+
+            <article class="price-card featured">
+              <span class="price-badge">Most value</span>
+              <h3>Security Review</h3>
+              <p class="price">$199 <small>fix + retest</small></p>
+              <p class="price-alt-line">Full review from $499 · Monthly $299/mo</p>
+              <ul>
+                <li>Manual testing, authorised scope only</li>
+                <li>Lab-verified proof, impact &amp; fix guidance</li>
+                <li>Private report + retest after your fix</li>
+                <li>WordPress, SaaS &amp; AI/LLM surfaces</li>
+                <li>18 vendor changelog credits</li>
+              </ul>
+              <a class="price-cta primary" href="https://github.com/gravion-ux/gravion-ux/issues/6" target="_blank" rel="noopener">Book Security Review</a>
+              <p class="price-links">or via
+                <a href="https://www.fiverr.com/ig_priyanshu" target="_blank" rel="noopener">Fiverr</a> ·
+                <a href="https://www.linkedin.com/in/priyanshukumarthakur" target="_blank" rel="noopener">LinkedIn</a>
+              </p>
+            </article>
+          </div>
+
+          <article class="budget-card">
+            <span class="pet budget-pet" data-mood="thinking" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#mochi"/></svg></span>
+            <div>
+              <h3>Budget-aware agent mode <span class="budget-tag">in Gravion AI core</span></h3>
+              <p>The agent watches its own credit budget: healthy budget runs Max, below 50% it shifts to Pro,
+              below 20% to Lite — and at zero it stops itself, saving state. Repeated success can spawn a capped
+              worker with a split budget. You hold the kill switch, always.</p>
+            </div>
+          </article>
+
+          <p class="pricing-fine">Prices are negotiable; returning clients and referrals get preferential rates.
+          Scope is agreed in writing before any testing. Payment via Fiverr, PayPal or UPI.</p>
+        </section>
       </div>
       <div class="messages" id="messages"></div>
     </section>

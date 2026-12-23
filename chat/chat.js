@@ -166,6 +166,15 @@ $("cfgSave").onclick = () => {
   store.cfg = { endpoint: $("cfgEndpoint").value.trim(), key: $("cfgKey").value.trim(),
     pro: $("cfgPro").value.trim(), max: $("cfgMax").value.trim() };
 };
+function showPricing(e) {
+  if (e) e.preventDefault();
+  $("hero").style.display = "";
+  closeSidebar();
+  $("pricing").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("pricingBtn").onclick = showPricing;
+$("sidePricing").onclick = showPricing;
+$("liteCta").onclick = () => { $("chat").scrollTo({ top: 0, behavior: "smooth" }); $("input").focus(); };
 renderHistory();
 setMood("wave");
 setTimeout(() => { if (!busy) setMood("idle"); }, 3600);
