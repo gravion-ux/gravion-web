@@ -1,28 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gravion AI — Chat</title>
-<meta name="description" content="Chat with Gravion AI by Priyanshu Kumar Thakur. Gravion Lite runs fully in your browser, no sign-in. Gravion Pro/Max connect to your own API key.">
+<meta name="description" content="Chat with Gravion AI by Priyanshu Kumar Thakur, with Mochi the PetForge companion. Gravion Lite runs fully in your browser, no sign-in. Pro/Max connect to your own API key.">
 <link rel="canonical" href="https://gravion-ux.github.io/gravion-web/chat/">
 <meta name="author" content="Priyanshu Kumar Thakur">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="chat.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gravion-theme")||"dark"}catch(e){}</script>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div>
+
+<!-- Mochi — PetForge companion (chibi sky-fox spirit, teal-to-azure orb) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mochiBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="mochiGlow" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity=".55"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="mochi" viewBox="0 0 120 120">
+      <circle class="pet-halo" cx="60" cy="62" r="52" fill="url(#mochiGlow)"/>
+      <g class="pet-tail">
+        <path d="M92 84 Q114 78 110 54 Q122 74 104 92 Q96 99 88 94 Z" fill="url(#mochiBody)" opacity=".9"/>
+        <path class="pet-star" d="M110 44 l2.6 5.6 6.1.8 -4.5 4.2 1.2 6 -5.4-3 -5.4 3 1.2-6 -4.5-4.2 6.1-.8 Z" fill="#fde68a"/>
+      </g>
+      <g class="pet-ears">
+        <path d="M34 38 L26 10 L52 26 Z" fill="url(#mochiBody)"/>
+        <path d="M86 38 L94 10 L68 26 Z" fill="url(#mochiBody)"/>
+        <path d="M36 32 L32 18 L46 26 Z" fill="#a5f3fc" opacity=".85"/>
+        <path d="M84 32 L88 18 L74 26 Z" fill="#a5f3fc" opacity=".85"/>
+      </g>
+      <ellipse class="pet-body" cx="60" cy="66" rx="34" ry="32" fill="url(#mochiBody)"/>
+      <ellipse cx="47" cy="50" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-24 47 50)"/>
+      <g class="pet-face">
+        <circle class="pet-eye" cx="48" cy="64" r="4.6" fill="#0b1220"/>
+        <circle class="pet-eye" cx="72" cy="64" r="4.6" fill="#0b1220"/>
+        <circle cx="49.6" cy="62.4" r="1.5" fill="#fff"/><circle cx="73.6" cy="62.4" r="1.5" fill="#fff"/>
+        <path class="pet-mouth" d="M54 74 Q60 79 66 74" fill="none" stroke="#0b1220" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="40" cy="72" r="4" fill="#f9a8d4" opacity=".55"/><circle cx="80" cy="72" r="4" fill="#f9a8d4" opacity=".55"/>
+      </g>
+      <g class="pet-sparkles" fill="#fde68a">
+        <path d="M18 52 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6-3.6 -3.6-1.6 3.6-1.6Z"/>
+        <path d="M100 96 l1.3 3 3 1.3 -3 1.3 -1.3 3 -1.3-3 -3-1.3 3-1.3Z"/>
+        <circle cx="24" cy="88" r="2"/><circle cx="98" cy="30" r="2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="logo">G</span><div><strong>GRAVION AI</strong><small>by Priyanshu Kumar Thakur</small></div></div>
-    <button class="new-chat" id="newChat">+ New chat</button>
+    <div class="brand">
+      <span class="pet-mini pet" data-mood="idle"><svg viewBox="0 0 120 120"><use href="#mochi"/></svg></span>
+      <div><strong>GRAVION AI</strong><small>by Priyanshu Kumar Thakur</small></div>
+    </div>
+    <button class="new-chat" id="newChat"><span aria-hidden="true">＋</span> New chat</button>
+    <p class="side-label">Recent chats</p>
     <div class="history" id="history"></div>
-    <div class="side-foot">
+    <div class="pet-card">
+      <span class="pet pet-card-pet" data-mood="idle"><svg viewBox="0 0 120 120"><use href="#mochi"/></svg></span>
+      <div><strong>Mochi</strong><small id="petMood">PetForge companion · ready</small></div>
+    </div>
+    <nav class="side-foot">
       <a href="../">Gravion Web</a>
       <a href="https://gravion-ux.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
       <a href="https://github.com/gravion-ux/gravion-ai" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    </nav>
   </aside>
+  <div class="scrim" id="scrim"></div>
+
   <main class="main">
     <header class="topbar">
       <button class="icon-btn only-mobile" id="menuBtn" aria-label="Menu">☰</button>
@@ -33,28 +85,39 @@
           <option value="max">Gravion Max · your API key</option>
         </select>
       </div>
-      <span class="badge" id="modeBadge">No sign-in</span>
-      <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+      <span class="badge" id="modeBadge"><span class="dot"></span>No sign-in</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Dark / light">◐</button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="API settings">⚙</button>
     </header>
+
     <section class="chat" id="chat">
       <div class="hero" id="hero">
-        <div class="hero-logo">G</div>
-        <h1>Namaste, I'm Gravion AI</h1>
-        <p>Gravion Lite runs 100% in your browser — no sign-in, nothing leaves this device.<br>
-        Switch to Pro/Max and add your own API key for full AI chat.</p>
+        <div class="pet pet-hero" id="heroPet" data-mood="wave" role="img" aria-label="Mochi, the Gravion PetForge companion">
+          <svg viewBox="0 0 120 120"><use href="#mochi"/></svg>
+        </div>
+        <p class="eyebrow">GRAVION AI · WITH MOCHI</p>
+        <h1>Namaste, I'm <span class="grad">Gravion AI</span></h1>
+        <p class="sub">Gravion Lite runs 100% in your browser — no sign-in, nothing leaves this device.
+        Switch to Pro/Max and add your own API key for full AI chat. Mochi keeps you company either way.</p>
         <div class="chips" id="chips"></div>
+        <div class="feature-row">
+          <span>🔒 Private by design</span><span>⚡ Instant, in-browser</span><span>🔑 Bring your own key</span>
+        </div>
       </div>
       <div class="messages" id="messages"></div>
     </section>
+
     <footer class="composer-wrap">
       <div class="composer">
-        <textarea id="input" rows="1" placeholder="Message Gravion AI…"></textarea>
+        <textarea id="input" rows="1" placeholder="Message Gravion AI…  (Enter to send)"></textarea>
         <button id="send" aria-label="Send">↑</button>
       </div>
       <p class="fine">Lite answers from a built-in knowledge base + local tools. Pro/Max use your own key, stored only in this browser.</p>
     </footer>
   </main>
 </div>
+
 <dialog id="settings">
   <form method="dialog" class="settings-form">
     <h2>Gravion Pro / Max settings</h2>
