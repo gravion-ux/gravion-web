@@ -13,27 +13,42 @@ let busy = false;
 const SUGGESTIONS = ["IDOR vs BOLA samjhao", "Secure password reset flow", "Bug bounty report structure",
   "17*24+13", "sha256 gravion", "password 20", "Gravion AI kya hai?"];
 
+/* Mochi the PetForge companion — mood reacts to the conversation */
+const MOODS = {
+  idle: "PetForge companion · ready",
+  wave: "PetForge companion · hello!",
+  typing: "Mochi is listening…",
+  thinking: "Mochi is thinking…",
+  happy: "Mochi is happy · answer ready",
+};
+function setMood(mood) {
+  document.querySelectorAll(".pet").forEach((p) => { p.dataset.mood = mood; });
+  const label = $("petMood");
+  if (label) label.textContent = MOODS[mood] || MOODS.idle;
+}
+
 function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function renderMd(text) {
   return esc(text)
     .replace(/```(\w*)\n([\s\S]*?)```/g, (_, _l, code) => `<pre><code>${code}</code></pre>`)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#00d4ff">$1</a>');
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 }
 
 function addMsg(role, text) {
   $("hero").style.display = "none";
   const el = document.createElement("div");
   el.className = `msg ${role}`;
-  el.innerHTML = `<div class="avatar">${role === "user" ? "You"[0] : "G"}</div>
-    <div class="body"></div>`;
+  el.innerHTML = role === "user"
+    ? `<div class="avatar">Y</div><div class="body"></div>`
+    : `<div class="avatar pet" data-mood="idle"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mochi"/></svg></div><div class="body"></div>`;
   const body = el.querySelector(".body");
   body.innerHTML = renderMd(text);
   if (role === "ai") {
     const copy = document.createElement("button");
     copy.className = "copy"; copy.textContent = "Copy";
-    copy.onclick = () => { navigator.clipboard.writeText(text); copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy", 1200); };
+    copy.onclick = () => { navigator.clipboard.writeText(text); copy.textContent = "Copied ✓"; setTimeout(() => copy.textContent = "Copy", 1200); };
     el.appendChild(copy);
   }
   $("messages").appendChild(el);
@@ -50,6 +65,8 @@ function saveChat(userText, aiText) {
   renderHistory();
 }
 
+function closeSidebar() { $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); }
+
 function renderHistory() {
   $("history").innerHTML = "";
   for (const c of store.chats) {
@@ -57,8 +74,7 @@ function renderHistory() {
     b.textContent = c.title; b.className = c.id === currentId ? "active" : "";
     b.onclick = () => {
       currentId = c.id; $("messages").innerHTML = ""; $("hero").style.display = "none";
-      c.msgs.forEach(([r, t]) => addMsg(r, t)); renderHistory();
-      $("sidebar").classList.remove("open");
+      c.msgs.forEach(([r, t]) => addMsg(r, t)); renderHistory(); closeSidebar();
     };
     $("history").appendChild(b);
   }
@@ -86,7 +102,7 @@ async function byokReply(messages, tier) {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${cfg.key}` },
     body: JSON.stringify({ model: modelName, stream: false,
-      messages: [{ role: "system", content: "You are Gravion AI, a helpful assistant by Priyanshu Kumar Thakur." }, ...messages] }),
+      messages: [{ role: "system", content: "You are Gravion AI, a helpful assistant by Priyanshu Kumar Thakur. Your PetForge companion is Mochi, a cheerful sky-fox spirit." }, ...messages] }),
   });
   if (!res.ok) throw new Error(`API returned ${res.status}. Check endpoint, key and model name in Settings.`);
   const data = await res.json();
@@ -98,8 +114,9 @@ async function send(text) {
   if (!text || busy) return;
   busy = true; $("send").disabled = true; $("input").value = ""; autoGrow();
   addMsg("user", text);
-  const body = addMsg("ai", "…");
+  const body = addMsg("ai", "Thinking");
   body.classList.add("typing");
+  setMood("thinking");
   try {
     const tier = $("model").value;
     let reply;
@@ -112,20 +129,29 @@ async function send(text) {
     body.classList.remove("typing");
     await streamInto(body, reply);
     saveChat(text, reply);
+    setMood("happy");
+    setTimeout(() => { if (!busy) setMood("idle"); }, 2400);
   } catch (err) {
     body.classList.remove("typing");
     body.innerHTML = renderMd("⚠ " + err.message);
+    setMood("idle");
   } finally { busy = false; $("send").disabled = false; $("input").focus(); }
 }
 
 function autoGrow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(160, i.scrollHeight) + "px"; }
 
 $("send").onclick = () => send();
-$("input").addEventListener("input", autoGrow);
+$("input").addEventListener("input", () => { autoGrow(); if (!busy) setMood($("input").value.trim() ? "typing" : "idle"); });
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
-$("newChat").onclick = () => { currentId = null; $("messages").innerHTML = ""; $("hero").style.display = ""; renderHistory(); $("sidebar").classList.remove("open"); };
-$("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
-$("model").onchange = () => { $("modeBadge").textContent = $("model").value === "lite" ? "No sign-in" : "Your API key"; };
+$("newChat").onclick = () => { currentId = null; $("messages").innerHTML = ""; $("hero").style.display = ""; renderHistory(); closeSidebar(); setMood("wave"); };
+$("menuBtn").onclick = () => { $("sidebar").classList.toggle("open"); $("scrim").classList.toggle("show"); };
+$("scrim").onclick = closeSidebar;
+$("model").onchange = () => { $("modeBadge").innerHTML = `<span class="dot"></span>` + ($("model").value === "lite" ? "No sign-in" : "Your API key"); };
+$("themeBtn").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("gravion-theme", next); } catch { /* private mode */ }
+};
 for (const s of SUGGESTIONS) {
   const b = document.createElement("button"); b.textContent = s; b.onclick = () => send(s);
   $("chips").appendChild(b);
@@ -141,3 +167,5 @@ $("cfgSave").onclick = () => {
     pro: $("cfgPro").value.trim(), max: $("cfgMax").value.trim() };
 };
 renderHistory();
+setMood("wave");
+setTimeout(() => { if (!busy) setMood("idle"); }, 3600);
